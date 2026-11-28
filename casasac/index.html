@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/mark.png">
+<title>Casasac Sacs non tissés</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Casasac, partenaire packaging : sacs non tissés personnalisés (Anses, Box, Poignée). Livraison partout au Maroc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: white catalogue sheet, logo-led header, three product "spec cards" with size tables, navy footer. Single light look, tied to the brand chart. */
+:root{
+  --blue:#2245E6;
+  --blue-deep:#1B3474;
+  --navy:#0B1640;
+  --green:#0BBF3A;
+  --wa:#25D366;
+  --ink:#0E1526;
+  --muted:#5B6478;
+  --line:#E3E7F0;
+  --paper:#FFFFFF;
+  --tint:#F4F6FB;
+  --display:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --radius:14px;
+  --max:1120px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.top img{height:46px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:28px;font-family:var(--display);font-weight:500;font-size:.92rem}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--blue)}
+.tag{font-family:var(--display);font-weight:600;font-size:.78rem;border:1.5px solid var(--ink);border-radius:6px;padding:4px 10px;white-space:nowrap}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px 64px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;margin-top:14px}
+.hero h1 span{color:var(--blue)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:34em;margin-top:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:.95rem;text-decoration:none;padding:13px 22px;border-radius:999px;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--paper)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.fact b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.fact small{color:var(--muted);font-size:.85rem}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:24px;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.hero-art svg{width:78%;height:auto}
+.hero-art .chip{position:absolute;font-family:var(--display);font-weight:600;font-size:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+.chip.c1{top:22px;left:22px}.chip.c1 i{background:var(--blue)}
+.chip.c2{bottom:22px;right:22px}.chip.c2 i{background:var(--green)}
+
+/* Assurance strip */
+.assure{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden}
+.assure div{display:flex;align-items:center;gap:16px;padding:22px 26px;color:#fff}
+.assure div:first-child{background:var(--blue)}
+.assure div:last-child{background:var(--green)}
+.assure svg{width:44px;height:44px;flex:none}
+.assure strong{font-family:var(--display);font-weight:600;display:block;font-size:1.05rem;line-height:1.3}
+.assure span{font-size:.9rem;opacity:.9}
+
+/* Products */
+section{scroll-margin-top:90px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700;margin-top:8px}
+.sec-head p{color:var(--muted);max-width:30em}
+.catalogue{padding-block:88px 40px}
+.products{display:grid;gap:28px}
+.product{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+.p-visual{background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;padding:26px;gap:18px;min-width:0}
+.p-visual svg{width:100%;max-width:240px;height:auto;margin:0 auto;display:block}
+.p-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.p-meta b{color:var(--ink)}
+.p-body{padding:28px 32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.p-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.p-title h3{font-size:1.6rem;font-weight:700}
+.p-title .ref{font-family:var(--display);font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.p-desc{color:var(--muted);max-width:52ch}
+.feats{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.feats li{font-size:.82rem;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.93rem;min-width:420px}
+th{font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+td{padding:11px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.dim{font-weight:600}
+td.zero{color:var(--muted);font-weight:400}
+td.act{text-align:right;width:1%;white-space:nowrap}
+td.act a{font-family:var(--display);font-size:.8rem;font-weight:600;text-decoration:none;color:var(--blue);padding:5px 10px;border-radius:999px;border:1px solid transparent}
+td.act .arr{margin-left:6px}
+@media (max-width:480px){td.act .arr{margin-left:0}}
+tbody tr:hover{background:#FAFBFE}
+tbody tr:hover td.act a{border-color:var(--blue)}
+.p-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.p-foot small{color:var(--muted);font-size:.84rem}
+
+/* Steps */
+.steps{padding-block:56px 96px}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-weight:700;color:var(--blue);font-size:.9rem}
+.step h3{font-size:1.15rem;font-weight:600}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* Footer */
+footer{background:var(--navy);color:#C9D1EA}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:44px 120px}
+footer img{height:64px;width:auto;display:block}
+footer .f-links{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.92rem}
+footer a{text-decoration:none;color:#fff}
+footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.82rem;color:#8E99BD}
+
+/* Fixed WhatsApp */
+.wa{position:fixed;z-index:70;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;background:var(--wa);color:#073B1C;text-decoration:none;font-family:var(--display);font-weight:600;padding:10px 20px 10px 10px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(11,22,64,.45)}
+.wa .ic{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wa .ic svg{width:24px;height:24px}
+.wa small{display:block;font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.8;line-height:1.2}
+.wa span{display:block;font-size:1rem;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wa:hover{background:#1FBF5B}
+.wa::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wa::after{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:44px 48px;gap:36px}
+  .hero-art{max-width:460px;width:100%;margin:0 auto}
+  .product{grid-template-columns:1fr}
+  .p-visual{flex-direction:row;align-items:center}
+  .p-visual svg{max-width:150px;margin:0}
+  .p-meta{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (max-width:720px){
+  .nav{display:none}
+  .assure{grid-template-columns:1fr}
+  .step-grid{grid-template-columns:1fr}
+  .p-body{padding:22px 18px}
+  .catalogue{padding-block:64px 24px}
+}
+@media (max-width:480px){
+  .top img{height:38px}
+  .wa{padding:8px;gap:0}
+  .wa .txt{display:none}
+  .facts{gap:20px}
+  table{min-width:0}
+  td,th{padding:10px 10px}
+  td.act a{padding:4px 8px;font-size:1rem}
+  td.act .lbl{display:none}
+  table{font-size:.88rem}
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Casasac, accueil"><img src="assets/logo.png" alt="Casasac, partenaire packaging" width="640" height="395"></a>
+    <nav class="nav" aria-label="Produits">
+      <a href="#anses">Anses</a>
+      <a href="#box">Box</a>
+      <a href="#poignee">Poignée</a>
+      <a href="#commande">Commander</a>
+    </nav>
+    <span class="tag">Sacs non tissé</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Partenaire packaging · Sacs non tissés</p>
+        <h1>Sacs non tissés <span>personnalisés</span> à l'image de votre <em>marque</em>.</h1>
+        <p class="lead">Trois modèles réutilisables, Anses, Box et Poignée, disponibles en 20 tailles standard et imprimés avec votre logo. Choisissez un format, envoyez-nous votre logo sur WhatsApp, on s'occupe du reste.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#catalogue">Voir les modèles
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn btn-ghost" href="https://wa.me/212621718912?text=Bonjour%20Casasac%2C%20je%20souhaite%20un%20devis%20pour%20des%20sacs%20non%20tiss%C3%A9s." target="_blank" rel="noopener">Demander un devis</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>3</b><small>modèles de sacs</small></div>
+          <div class="fact"><b>20</b><small>tailles disponibles</small></div>
+          <div class="fact"><b>12</b><small>régions livrées au Maroc</small></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="chip c1"><i></i>Impression logo</span>
+        <span class="chip c2"><i></i>Réutilisable</span>
+        <svg viewBox="0 0 320 320">
+          <!-- back bag (poignée, white) -->
+          <g transform="translate(150 70) rotate(8)">
+            <rect x="0" y="0" width="130" height="170" rx="4" fill="#FFFFFF" stroke="#D5DBEA" stroke-width="1.5"/>
+            <rect x="45" y="16" width="40" height="11" rx="5.5" fill="#E3E7F0"/>
+            <image href="assets/mark.png" x="50" y="70" width="30" height="46"/>
+          </g>
+          <!-- front bag (anses, blue) -->
+          <g transform="translate(40 60) rotate(-6)">
+            <path d="M40 70 C40 0, 70 0, 70 70" fill="none" stroke="#1B3474" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 70 C100 0, 130 0, 130 70" fill="none" stroke="#1B3474" stroke-width="7" stroke-linecap="round"/>
+            <rect x="10" y="62" width="150" height="180" rx="4" fill="#2245E6"/>
+            <rect x="10" y="62" width="150" height="10" fill="#1E3ED0"/>
+            <image href="assets/logo-white.png" x="25" y="110" width="120" height="74"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="assure">
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h24v18H4zM28 20h8l6 6v6h-14"/><circle cx="12" cy="34" r="4" fill="#2245E6"/><circle cx="34" cy="34" r="4" fill="#2245E6"/></svg>
+        <p><strong>Livraison partout au Maroc</strong><span>De Tanger à Laâyoune, expédiée à votre porte.</span></p>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="13"/><path d="M18 19l4 4 8-8M17 30l-4 14 11-5 11 5-4-14"/></svg>
+        <p><strong>Meilleurs prix garantis</strong><span>Des tarifs compétitifs, adaptés à votre quantité.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="catalogue" id="catalogue">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Guide des tailles</p>
+          <h2>Nos sacs non tissés</h2>
+        </div>
+        <p>Dimensions en centimètres : hauteur × largeur, et soufflet (profondeur du fond). Touchez une taille pour la commander directement sur WhatsApp.</p>
+      </div>
+
+      <div class="products">
+
+        <!-- ANSES -->
+        <article class="product" id="anses">
+          <div class="p-visual">
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M62 80 C62 8, 92 8, 92 80" fill="none" stroke="#1B3474" stroke-width="6" stroke-linecap="round"/>
+              <path d="M108 80 C108 8, 138 8, 138 80" fill="none" stroke="#1B3474" stroke-width="6" stroke-linecap="round"/>
+              <rect x="30" y="72" width="140" height="140" rx="3" fill="#2245E6"/>
+              <rect x="30" y="72" width="140" height="8" fill="#1E3ED0"/>
+              <image href="assets/logo-white.png" x="48" y="112" width="104" height="64"/>
+            </svg>
+            <div class="p-meta"><span>Modèle</span><b>Tote à anses longues</b></div>
+          </div>
+          <div class="p-body">
+            <div class="p-title"><h3>Sac Anses</h3><span class="ref">9 tailles</span></div>
+            <p class="p-desc">Le tote bag classique avec deux longues anses cousues, à porter à la main ou à l'épaule. Idéal pour boutiques, salons, événements et cadeaux clients.</p>
+            <ul class="feats"><li>Anses cousues</li><li>Avec ou sans soufflet</li><li>Port épaule</li><li>Impression logo</li></ul>
+            <div class="table-box">
+              <table data-model="Anses">
+                <thead><tr><th>Hauteur</th><th>Largeur</th><th>Soufflet</th><th><span class="sr" hidden>Commander</span></th></tr></thead>
+                <tbody>
+                  <tr><td class="dim">30 cm</td><td class="dim">30 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">30 cm</td><td class="dim">30 cm</td><td>10 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">39 cm</td><td class="dim">30 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">39 cm</td><td class="dim">35 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">39 cm</td><td class="dim">40 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">40 cm</td><td class="dim">50 cm</td><td>10 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">50 cm</td><td class="dim">40 cm</td><td>10 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">50 cm</td><td class="dim">50 cm</td><td>10 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">50 cm</td><td class="dim">60 cm</td><td>10 cm</td><td class="act"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-foot"><small>De 30 × 30 cm à 50 × 60 cm</small>
+              <a class="btn btn-primary" data-quote="Anses" href="https://wa.me/212621718912" target="_blank" rel="noopener">Devis Sac Anses</a></div>
+          </div>
+        </article>
+
+        <!-- BOX -->
+        <article class="product" id="box">
+          <div class="p-visual">
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <path d="M70 64 C70 30, 96 30, 96 64" fill="none" stroke="#1B3474" stroke-width="7" stroke-linecap="round"/>
+              <path d="M110 64 C110 30, 136 30, 136 64" fill="none" stroke="#1B3474" stroke-width="7" stroke-linecap="round"/>
+              <polygon points="150,60 176,72 176,206 150,212" fill="#1B3474"/>
+              <rect x="28" y="60" width="122" height="152" rx="2" fill="#2245E6"/>
+              <rect x="62" y="60" width="10" height="20" fill="#1E3ED0"/><rect x="132" y="60" width="10" height="20" fill="#1E3ED0"/>
+              <image href="assets/logo-white.png" x="40" y="108" width="98" height="60"/>
+            </svg>
+            <div class="p-meta"><span>Modèle</span><b>Cabas à fond carré</b></div>
+          </div>
+          <div class="p-body">
+            <div class="p-title"><h3>Sac Box</h3><span class="ref">5 tailles</span></div>
+            <p class="p-desc">Un cabas structuré à large soufflet qui tient debout seul. Conçu pour la boulangerie, la pâtisserie, le traiteur et les produits volumineux.</p>
+            <ul class="feats"><li>Fond carré</li><li>Soufflet 12 à 16 cm</li><li>Anses courtes renforcées</li><li>Impression logo</li></ul>
+            <div class="table-box">
+              <table data-model="Box">
+                <thead><tr><th>Hauteur</th><th>Largeur</th><th>Soufflet</th><th><span hidden>Commander</span></th></tr></thead>
+                <tbody>
+                  <tr><td class="dim">27 cm</td><td class="dim">23 cm</td><td>12 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">27 cm</td><td class="dim">27 cm</td><td>12 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">34 cm</td><td class="dim">34 cm</td><td>15 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">37 cm</td><td class="dim">30 cm</td><td>12 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">40 cm</td><td class="dim">43 cm</td><td>16 cm</td><td class="act"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-foot"><small>De 27 × 23 cm à 40 × 43 cm</small>
+              <a class="btn btn-primary" data-quote="Box" href="https://wa.me/212621718912" target="_blank" rel="noopener">Devis Sac Box</a></div>
+          </div>
+        </article>
+
+        <!-- POIGNEE -->
+        <article class="product" id="poignee">
+          <div class="p-visual">
+            <svg viewBox="0 0 200 220" aria-hidden="true">
+              <rect x="36" y="22" width="128" height="186" rx="3" fill="#FFFFFF" stroke="#D5DBEA" stroke-width="1.5"/>
+              <rect x="80" y="40" width="40" height="12" rx="6" fill="#0B1640"/>
+              <image href="assets/logo.png" x="50" y="100" width="100" height="62"/>
+            </svg>
+            <div class="p-meta"><span>Modèle</span><b>Poignée découpée</b></div>
+          </div>
+          <div class="p-body">
+            <div class="p-title"><h3>Sac Poignée</h3><span class="ref">6 tailles</span></div>
+            <p class="p-desc">Un sac plat léger avec poignée découpée directement dans la matière. Économique et élégant pour pharmacies, opticiens, prêt-à-porter et cosmétiques.</p>
+            <ul class="feats"><li>Poignée découpée</li><li>Format plat</li><li>Très économique</li><li>Impression logo</li></ul>
+            <div class="table-box">
+              <table data-model="Poignée">
+                <thead><tr><th>Hauteur</th><th>Largeur</th><th>Soufflet</th><th><span hidden>Commander</span></th></tr></thead>
+                <tbody>
+                  <tr><td class="dim">20 cm</td><td class="dim">20 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">25 cm</td><td class="dim">20 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">29 cm</td><td class="dim">22 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">35 cm</td><td class="dim">25 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">37 cm</td><td class="dim">30 cm</td><td class="zero">0 cm</td><td class="act"></td></tr>
+                  <tr><td class="dim">50 cm</td><td class="dim">40 cm</td><td>10 cm</td><td class="act"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-foot"><small>De 20 × 20 cm à 50 × 40 cm</small>
+              <a class="btn btn-primary" data-quote="Poignée" href="https://wa.me/212621718912" target="_blank" rel="noopener">Devis Sac Poignée</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="commande">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Commander</p>
+          <h2>Votre commande en 3 étapes</h2>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="step"><h3>Choisissez le modèle et la taille</h3><p>Anses, Box ou Poignée, dans l'une des tailles du guide ci-dessus.</p></div>
+        <div class="step"><h3>Envoyez votre logo sur WhatsApp</h3><p>Indiquez la quantité et la couleur du sac. Nous vous répondons avec un devis et une maquette.</p></div>
+        <div class="step"><h3>Recevez vos sacs</h3><p>Après validation, production puis livraison partout au Maroc.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="Casasac, partenaire packaging" width="640" height="395">
+    <div class="f-links">
+      <a href="https://www.casasac.ma" target="_blank" rel="noopener">www.casasac.ma</a>
+      <a href="https://wa.me/212621718912" target="_blank" rel="noopener">WhatsApp : +212 621-718912</a>
+    </div>
+    <p class="copy">© 2026 Casasac · Partenaire packaging · Sacs non tissés personnalisés</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/212621718912?text=Bonjour%20Casasac%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener" aria-label="Contacter Casasac sur WhatsApp au +212 621-718912">
+  <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25D366" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4Zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></span>
+  <span class="txt"><small>Commande WhatsApp</small><span>+212 621-718912</span></span>
+</a>
+
+<script>
+(function(){
+  var NUM = "212621718912";
+  function link(msg){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(msg); }
+  document.querySelectorAll("table[data-model]").forEach(function(t){
+    var model = t.getAttribute("data-model");
+    t.querySelectorAll("tbody tr").forEach(function(tr){
+      var c = tr.children;
+      var size = c[0].textContent + " × " + c[1].textContent + ", soufflet " + c[2].textContent;
+      var a = document.createElement("a");
+      a.href = link("Bonjour Casasac, je souhaite un devis pour le Sac " + model + " (" + size + ").");
+      a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<span class="lbl">Commander</span><span class="arr" aria-hidden="true">→</span>';
+      a.setAttribute("aria-label", "Commander le Sac " + model + " " + size + " sur WhatsApp");
+      c[3].appendChild(a);
+    });
+  });
+  document.querySelectorAll("[data-quote]").forEach(function(a){
+    a.href = link("Bonjour Casasac, je souhaite un devis pour le Sac " + a.getAttribute("data-quote") + ".");
+  });
+})();
+</script>
+
+</body>
+</html>
